@@ -1,0 +1,35 @@
+[build]
+  command = 'npm run build'
+  publish = 'dist'
+  functions = 'netlify/functions'
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Permissions-Policy = "clipboard-read=*, clipboard-write=*"
+
+# Function routes for share-twin endpoints
+[[redirects]]
+  from = "/api/user-reflection/share-twin"
+  to = "/.netlify/functions/share-twin"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/user-reflection/share/*"
+  to = "/.netlify/functions/share-retrieval"
+  status = 200
+  force = true
+
+# Default proxy for all other API calls
+[[redirects]]
+  from = "/api/*"
+  to = "https://anansiai.com/dotnet-api/api/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/anansiai/*"
+  to = "http://13.61.176.255/anansiai/:splat"
+  status = 200
+  force = true
